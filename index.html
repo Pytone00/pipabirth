@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>❤️ Per Pipa ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+color:white;
+height:100vh;
+
+/* FOTO LEGGERMENTE PIÙ GRANDI */
+
+background-size:105%;
+background-position:center 40%;
+background-repeat:no-repeat;
+
+transition:background-image 2s;
+overflow:hidden;
+}
+
+.overlay{
+background:rgba(0,0,0,0.45);
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+}
+
+h1{
+font-size:55px;
+margin-bottom:10px;
+}
+
+.subtitle{
+font-size:20px;
+margin-bottom:25px;
+}
+
+button{
+background:white;
+color:#ff4b6e;
+border:none;
+padding:16px 35px;
+font-size:20px;
+border-radius:40px;
+cursor:pointer;
+box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.lettera{
+display:none;
+max-width:600px;
+background:white;
+color:#ff4b6e;
+padding:40px;
+border-radius:30px;
+border:8px solid #ff6b81;
+box-shadow:0 15px 50px rgba(0,0,0,0.4);
+margin-top:30px;
+position:relative;
+animation:appari 0.8s;
+}
+
+@keyframes appari{
+from{transform:scale(0.8);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+.lettera:before{
+content:"❤️";
+position:absolute;
+top:-28px;
+left:50%;
+transform:translateX(-50%);
+font-size:40px;
+}
+
+.lettera p{
+font-size:18px;
+line-height:1.7;
+}
+
+.cuore{
+position:fixed;
+top:-10px;
+animation:caduta linear forwards;
+}
+
+@keyframes caduta{
+to{
+transform:translateY(110vh);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h1>❤️Buon Compleanno Amore❤️</h1>
+
+<div class="subtitle">
+WWW.PIPASUPERCARINA.IT
+</div>
+
+<button onclick="toggleLettera()">Apri la lettera 💌</button>
+
+<div class="lettera" id="lettera">
+
+<h2>Per te</h2>
+
+<p>
+
+Ciao Pipa,<br><br>
+
+volevo farti gli auguri nella maniera più nerd che conosco e mi sono venute in mente diverse cose, ma questa decisamente mi sembra quella che ti rappresenti meglio.<br><br>
+
+Grazie per tutte le risate, i viaggi, le avventure e i momenti bellissimi vissuti insieme e che vivremo ancora per molto.<br><br>
+
+Spero che questo sia solo un altro dei tanti compleanni che festeggeremo insieme.<br><br>
+
+Ti amo ❤️
+
+</p>
+
+</div>
+
+</div>
+
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let fotoIndex = 1
+let totaleFoto = 10
+
+function cambiaSfondo(){
+
+document.body.style.backgroundImage="url('foto"+fotoIndex+".jpg')"
+
+fotoIndex++
+
+if(fotoIndex>totaleFoto){
+fotoIndex=1
+}
+
+}
+
+cambiaSfondo()
+
+setInterval(cambiaSfondo,5000)
+
+function toggleLettera(){
+
+let lettera=document.getElementById("lettera")
+let musica=document.getElementById("musica")
+
+if(lettera.style.display=="block"){
+
+lettera.style.display="none"
+musica.pause()
+
+}else{
+
+lettera.style.display="block"
+musica.play()
+
+}
+
+}
+
+function creaCuore(){
+
+let cuore=document.createElement("div")
+
+cuore.className="cuore"
+
+cuore.innerHTML="❤️"
+
+cuore.style.left=Math.random()*100+"vw"
+
+cuore.style.fontSize=(15+Math.random()*30)+"px"
+
+cuore.style.animationDuration=(4+Math.random()*4)+"s"
+
+document.body.appendChild(cuore)
+
+setTimeout(()=>{cuore.remove()},8000)
+
+}
+
+setInterval(creaCuore,350)
+
+</script>
+
+</body>
+
+</html>
